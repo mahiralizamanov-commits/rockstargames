@@ -7,11 +7,10 @@
   <style>
     :root {
       --bg: #050505;
-      --panel: #111111;
       --gold: #fcaf17;
       --text: #f3f4f6;
-      --muted: #9ca3af;
-      --border: rgba(252, 175, 23, 0.28);
+      --muted: #d1d5db;
+      --border: rgba(252, 175, 23, 0.45);
     }
     * { box-sizing: border-box; }
     body {
@@ -19,132 +18,122 @@
       min-height: 100vh;
       font-family: system-ui, -apple-system, sans-serif;
       color: var(--text);
-      background-color: var(--bg);
-      position: relative;
-      isolation: isolate;
-      line-height: 1.6;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
       background:
-        radial-gradient(circle at 20% 15%, rgba(252, 175, 23, 0.16), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(252, 175, 23, 0.10), transparent 42%);
+        linear-gradient(90deg, rgba(5, 5, 5, 0.86) 0%, rgba(5, 5, 5, 0.52) 55%, rgba(5, 5, 5, 0.22) 100%),
+        linear-gradient(180deg, rgba(5, 5, 5, 0.65) 0%, rgba(5, 5, 5, 0.15) 25%, rgba(5, 5, 5, 0.72) 100%),
+        url("images.jpeg") center right / cover no-repeat fixed var(--bg);
+      display: flex;
+      flex-direction: column;
     }
-    body::after {
-      content: "R★";
-      position: fixed;
-      right: 4%;
-      bottom: 4%;
-      z-index: 0;
-      pointer-events: none;
-      font-size: clamp(140px, 28vw, 320px);
-      font-weight: 900;
-      letter-spacing: -0.06em;
-      color: var(--gold);
-      opacity: 0.08;
-      line-height: 1;
+    .topbar {
+      background: rgba(12, 12, 12, 0.88);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(6px);
     }
-    header, main, footer {
-      position: relative;
-      z-index: 1;
-      max-width: 960px;
+    .topbar-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 24px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
-    h1 {
-      margin: 0 0 6px;
-      font-size: clamp(28px, 4vw, 40px);
+    .badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid var(--gold);
+      background: rgba(252, 175, 23, 0.12);
       color: var(--gold);
-      letter-spacing: 0.02em;
+      font-weight: 900;
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
-    .subtitle {
+    .brand-title {
       margin: 0;
+      font-size: clamp(18px, 2.4vw, 26px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
       color: var(--muted);
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px;
+      display: flex;
+      align-items: center;
+    }
+    .stack {
+      width: 100%;
+      max-width: 470px;
+      display: flex;
+      flex-direction: column;
       gap: 16px;
-      margin-top: 12px;
     }
     .card {
-      background: rgba(17, 17, 17, 0.92);
+      background: rgba(18, 18, 18, 0.84);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 20px 22px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
     .card h2 {
-      margin: 0 0 8px;
-      font-size: 20px;
-      color: var(--text);
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 700;
     }
     .card p {
-      margin: 0 0 14px;
-      color: var(--muted);
+      margin: 0 0 16px;
       font-size: 14px;
+      color: var(--muted);
     }
     .btn {
-      display: inline-block;
-      padding: 10px 16px;
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 11px 16px;
       border-radius: 8px;
       background: var(--gold);
       color: #050505;
-      font-weight: 700;
+      font-weight: 800;
       text-decoration: none;
       font-size: 14px;
     }
-    .btn:hover { opacity: 0.9; }
-    .btn-outline {
-      background: transparent;
-      color: var(--gold);
-      border: 1px solid var(--gold);
+    .btn:hover { filter: brightness(1.06); }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
+    .btn-outline {
+      background: rgba(5, 5, 5, 0.65);
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+    }
+    .btn-outline:hover { background: rgba(252, 175, 23, 0.14); }
     footer {
-      color: var(--muted);
+      text-align: center;
+      padding: 14px 24px 22px;
       font-size: 13px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      margin-top: 24px;
+      color: var(--muted);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+    }
+    @media (max-width: 520px) {
+      .btn-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Rockstar Games Portal</h1>
-    <p class="subtitle">GTA V Enhanced ve GTA VI yönlendirme bağlantıları.</p>
-  </header>
-
-  <main class="grid">
-    <section class="card">
-      <h2>GTA V Enhanced — AnkerGames</h2>
-      <p>Harici indirme sayfasına yönlendirir.</p>
-      <a class="btn" href="https://ankergames.net/game/grand-theft-auto-v-enhanced" target="_blank" rel="noopener noreferrer">Sayfaya Git</a>
-    </section>
-
-    <section class="card">
-      <h2>GTA VI Cyberleak — AnkerGames</h2>
-      <p>Harici indirme sayfasına yönlendirir.</p>
-      <a class="btn" href="https://ankergames.net/game/grand-theft-auto-vi" target="_blank" rel="noopener noreferrer">Sayfaya Git</a>
-    </section>
-
-    <section class="card">
-      <h2>Rockstar Games Launcher</h2>
-      <p>Resmi istemci bağlantısı.</p>
-      <a class="btn btn-outline" href="https://socialclub.rockstargames.com/rockstar-games-launcher" target="_blank" rel="noopener noreferrer">Launcher İndir</a>
-    </section>
-
-    <section class="card">
-      <h2>Grand Theft Auto V — Steam</h2>
-      <p>Resmi Steam mağaza sayfası.</p>
-      <a class="btn btn-outline" href="https://store.steampowered.com/app/271590/Grand_Theft_Auto_V/" target="_blank" rel="noopener noreferrer">Steam'de Aç</a>
-    </section>
-  </main>
-
-  <footer>
-    Rockstar Games temalı statik portal.
-  </footer>
-</body>
-</html>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="badge"
