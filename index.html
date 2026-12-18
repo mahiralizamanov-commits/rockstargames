@@ -1,95 +1,106 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rockstar Games - GTA V</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0b0b0b;
-            /* Arka plan Rockstar Games logosu (CSS ile ortalanmış ve karanlıklaştırılmış) */
-            background-image: linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.78)), 
-                              url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Rockstar_Games_Logo.svg/1200px-Rockstar_Games_Logo.svg.png');
-            background-size: 40% auto;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            color: #ffffff;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-        }
-        .card {
-            background: rgba(15, 15, 15, 0.65);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(252, 175, 23, 0.4);
-            border-radius: 16px;
-            padding: 40px 50px;
-            max-width: 500px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-        }
-        h1 {
-            font-size: 2.5rem;
-            color: #fcaf17; /* Rockstar sarısı */
-            margin-bottom: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-        p {
-            font-size: 1.1rem;
-            color: #d1d1d1;
-            margin-bottom: 30px;
-        }
-        .btn-download {
-            display: inline-block;
-            background-color: #fcaf17;
-            color: #000000;
-            font-size: 1.1rem;
-            font-weight: bold;
-            text-decoration: none;
-            padding: 14px 36px;
-            border-radius: 8px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
-        }
-        .btn-download:hover {
-            background-color: #ffbe3b;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(252, 175, 23, 0.4);
-        }
-        @media (max-width: 600px) {
-            body {
-                background-size: 80% auto;
-            }
-            .card {
-                padding: 30px 25px;
-            }
-            h1 {
-                font-size: 1.8rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rockstar Games Portal</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #111111;
+      --gold: #fcaf17;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: rgba(252, 175, 23, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      position: relative;
+      isolation: isolate;
+      line-height: 1.6;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(252, 175, 23, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(252, 175, 23, 0.10), transparent 42%);
+    }
+    body::after {
+      content: "R★";
+      position: fixed;
+      right: 4%;
+      bottom: 4%;
+      z-index: 0;
+      pointer-events: none;
+      font-size: clamp(140px, 28vw, 320px);
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      color: var(--gold);
+      opacity: 0.08;
+      line-height: 1;
+    }
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    h1 { margin: 0 0 6px; font-size: clamp(28px, 4vw, 40px); color: var(--gold); }
+    .subtitle { margin: 0; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .card {
+      background: rgba(17, 17, 17, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 20px; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #050505;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 24px;
+    }
+  </style>
 </head>
 <body>
-
-    <div class="card">
-        <h1>Grand Theft Auto V</h1>
-        <p>Enhanced Edition</p>
-        <a href="https://ankergames.net/game/grand-theft-auto-v-enhanced" class="btn-download" target="_blank" rel="noopener noreferrer">
-            GTA V İndir
-        </a>
-    </div>
-
+  <header>
+    <h1>Rockstar Games &amp; GTA V</h1>
+    <p class="subtitle">Hızlı yönlendirme portalı.</p>
+  </header>
+  <main class="grid">
+    <section class="card">
+      <h2>GTA V Enhanced — AnkerGames</h2>
+      <p>Harici indirme sayfasına yönlendirir.</p>
+      <a class="btn" href="https://ankergames.net/game/grand-theft-auto-v-enhanced" target="_blank" rel="noopener noreferrer">Sayfaya Git</a>
+    </section>
+  </main>
+  <footer>Rockstar temalı statik sayfa.</footer>
 </body>
 </html>
