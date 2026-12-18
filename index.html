@@ -55,8 +55,16 @@
       margin: 0 auto;
       padding: 24px;
     }
-    h1 { margin: 0 0 6px; font-size: clamp(28px, 4vw, 40px); color: var(--gold); }
-    .subtitle { margin: 0; color: var(--muted); }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(28px, 4vw, 40px);
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -69,8 +77,16 @@
       border-radius: 12px;
       padding: 20px;
     }
-    .card h2 { margin: 0 0 8px; font-size: 20px; }
-    .card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
     .btn {
       display: inline-block;
       padding: 10px 16px;
@@ -80,6 +96,12 @@
       font-weight: 700;
       text-decoration: none;
       font-size: 14px;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
     }
     footer {
       color: var(--muted);
@@ -91,16 +113,38 @@
 </head>
 <body>
   <header>
-    <h1>Rockstar Games &amp; GTA V</h1>
-    <p class="subtitle">Hızlı yönlendirme portalı.</p>
+    <h1>Rockstar Games Portal</h1>
+    <p class="subtitle">GTA V Enhanced ve GTA VI yönlendirme bağlantıları.</p>
   </header>
+
   <main class="grid">
     <section class="card">
       <h2>GTA V Enhanced — AnkerGames</h2>
       <p>Harici indirme sayfasına yönlendirir.</p>
       <a class="btn" href="https://ankergames.net/game/grand-theft-auto-v-enhanced" target="_blank" rel="noopener noreferrer">Sayfaya Git</a>
     </section>
+
+    <section class="card">
+      <h2>GTA VI Cyberleak — AnkerGames</h2>
+      <p>Harici indirme sayfasına yönlendirir.</p>
+      <a class="btn" href="https://ankergames.net/game/grand-theft-auto-vi" target="_blank" rel="noopener noreferrer">Sayfaya Git</a>
+    </section>
+
+    <section class="card">
+      <h2>Rockstar Games Launcher</h2>
+      <p>Resmi istemci bağlantısı.</p>
+      <a class="btn btn-outline" href="https://socialclub.rockstargames.com/rockstar-games-launcher" target="_blank" rel="noopener noreferrer">Launcher İndir</a>
+    </section>
+
+    <section class="card">
+      <h2>Grand Theft Auto V — Steam</h2>
+      <p>Resmi Steam mağaza sayfası.</p>
+      <a class="btn btn-outline" href="https://store.steampowered.com/app/271590/Grand_Theft_Auto_V/" target="_blank" rel="noopener noreferrer">Steam'de Aç</a>
+    </section>
   </main>
-  <footer>Rockstar temalı statik sayfa.</footer>
+
+  <footer>
+    Rockstar Games temalı statik portal.
+  </footer>
 </body>
 </html>
